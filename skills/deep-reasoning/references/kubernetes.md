@@ -25,7 +25,7 @@ Standard triage order for "something is wrong with my pod/service":
    - Port chain: Service `port` → `targetPort` → containerPort actually listened on (verify with `kubectl exec <POD> -- ss -tlnp` or wget localhost)
    - DNS: `kubectl run -it --rm dbg --image=busybox:1.36 --restart=Never -- nslookup <SVC>.<NS>.svc.cluster.local`
    - Then NetworkPolicies and Ingress, in that order
-5. **Node/cluster level:** `kubectl top pods/nodes` (needs metrics-server), `kubectl describe node <NODE>` for pressure conditions and allocation.
+5. **Node/cluster level:** `kubectl top pods` / `kubectl top nodes` (needs metrics-server), `kubectl describe node <NODE>` for pressure conditions and allocation.
 
 ## Mutation rules (slow down here)
 
@@ -49,7 +49,7 @@ Standard triage order for "something is wrong with my pod/service":
 
 ## Useful one-liners
 
-- All unhealthy pods: `kubectl get pods -A | grep -vE ' (Running|Completed) '` — don't use `--field-selector=status.phase!=Running` here: CrashLoopBackOff pods have phase `Running`, so that filter hides exactly what you're hunting (and shows healthy `Succeeded` pods)
+- Pods in a bad state: `kubectl get pods -A | grep -vE ' (Running|Completed) '` — don't use `--field-selector=status.phase!=Running` here: CrashLoopBackOff pods have phase `Running`, so that filter hides exactly what you're hunting (and shows healthy `Succeeded` pods). Note this grep also passes over Running-but-not-Ready pods — scan the READY column (`0/1`) for those
 - Recent restarts: `kubectl get pods -A --sort-by='.status.containerStatuses[0].restartCount' | tail`
 - What requested the most memory on a node: `kubectl describe node <N> | grep -A15 "Allocated resources"`
 - Decode a secret: `kubectl get secret <S> -o jsonpath='{.data.<KEY>}' | base64 -d`

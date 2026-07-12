@@ -10,7 +10,7 @@ Reading files top-to-bottom is low-yield. Instead:
 2. **Pick ONE representative flow and trace it end-to-end** — e.g., one API request from handler → service → repository → DB and back, including middleware and error paths. Depth on one flow beats breadth over twenty files.
 3. **Follow the data, not the directory tree.** Track how the core data structure is created, transformed, persisted. Directory layout lies; dataflow doesn't.
 4. **Read the tests as the spec.** Tests state intended behavior more honestly than comments. Test names + fixtures reveal the edge cases the authors worried about.
-5. **Use git history for "why".** `git log --follow` and `git blame` on a confusing section often surface the commit message or PR that explains a weird design. Weirdness usually has a reason — find it before judging it.
+5. **Use git history for "why".** `git log --follow <file>` and `git blame` on a confusing section often surface the commit message or PR that explains a weird design. Weirdness usually has a reason — find it before judging it.
 
 ## Build a verifiable model
 

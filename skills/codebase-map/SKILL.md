@@ -5,7 +5,7 @@ description: "Generate and maintain persistent project knowledge (an agent memor
 
 # Codebase Map
 
-Coding agents have no memory between sessions except what's written to disk. Most tools auto-load a project memory file at session start (`AGENTS.md` is the emerging cross-tool standard; Claude Code reads `CLAUDE.md`, Cursor reads `.cursor/rules`, etc.) — that file IS the project memory. Detect which convention the repo/tool uses and target that file; below it's referred to as the memory file. This skill generates and maintains them so every future session starts with the codebase already understood, instead of re-discovering it (slower, token-costly, and error-prone).
+Coding agents have no memory between sessions except what's written to disk. Most tools auto-load a project memory file at session start (`AGENTS.md` is the cross-tool standard, read natively by most agents; Claude Code reads `CLAUDE.md`, not `AGENTS.md`; Cursor reads `.cursor/rules`, etc.) — that file IS the project memory. Detect which convention the repo/tool uses and target that file; below it's referred to as the memory file. When a repo must serve both conventions, don't duplicate: keep `AGENTS.md` as the source and make `CLAUDE.md` a one-line import (`@AGENTS.md`) or a symlink. This skill generates and maintains them so every future session starts with the codebase already understood, instead of re-discovering it (slower, token-costly, and error-prone).
 
 **Guiding principle: a map, not the territory.** The agent can read any file on demand with grep/glob — so persistent context must be a compressed, verified map that tells future sessions WHERE to look and WHAT to watch out for. Pasting large code excerpts or exhaustive file listings into the memory file makes every session worse: it burns context on stale information. Short and true beats long and complete.
 
@@ -55,7 +55,7 @@ The deep map for when a session needs it: component diagram (mermaid or ASCII), 
 - **Update-don't-append.** Rewrite the affected section; delete what's no longer true. Append-only memory files rot into contradictions.
 - After completing significant work, ask: did this change the architecture, add a convention, or reveal a gotcha? If yes, update the map in the same session while the knowledge is fresh — this is the cheapest moment to persist it.
 - On session start in a repo with a memory file older than the recent git activity (`git log --oneline -20` shows major changes it doesn't reflect), flag the staleness and offer to refresh.
-- If your tool has a quick-add memory shortcut (e.g. a `#` prefix), fold those additions into the right section rather than leaving a pile at the bottom.
+- If your tool quick-appends memories (a shortcut, or an auto-memory feature writing its own notes), fold durable ones into the right section rather than leaving a pile at the bottom.
 
 ## Quality bar (apply before writing)
 

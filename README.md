@@ -19,6 +19,8 @@ A note on frontier models: it's not that these skills *shouldn't* be used with t
 ## What's inside
 
 ```
+.claude-plugin/              # Claude Code plugin + marketplace manifests
+│                            #   (this repo installs as a single plugin)
 skills/
 ├── deep-reasoning/          # The core 7-phase workflow
 │   ├── SKILL.md             # Interrogate → decompose → candidates → implement
