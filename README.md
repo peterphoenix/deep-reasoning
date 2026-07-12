@@ -52,6 +52,8 @@ Skills use the open [Agent Skills](https://agentskills.io) format (a folder with
 
 Both skills load automatically; no further setup. Alternatively, copy each skill folder into `~/.claude/skills/` (user-wide) or `.claude/skills/` in a repo (project-scoped).
 
+Installed cost is negligible until a skill fires: ~400 always-on tokens per session (just the trigger descriptions — progressive disclosure), with the full workflow (~3k tokens) loading only when a task matches. Cheap to keep installed everywhere; expensive only when it's earning its keep.
+
 **Other agents supporting the skills format:** copy the folders into your tool's skills directory.
 
 **Any other tool:** paste the contents of `skills/deep-reasoning/SKILL.md` into your system prompt or rules file (e.g. `.cursor/rules`), and add the reference playbooks you need. You lose progressive loading but keep the workflow.
