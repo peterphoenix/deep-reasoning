@@ -1,0 +1,14 @@
+{
+  "name": "deep-reasoning",
+  "displayName": "Deep Reasoning",
+  "version": "0.1.0",
+  "description": "Make a smaller model think like a bigger one: a 7-phase quality-over-speed reasoning workflow with domain playbooks, plus a codebase-memory skill. Trades tokens and latency for answer quality.",
+  "author": {
+    "name": "Peter Phoenix",
+    "email": "peterphoenix00@gmail.com"
+  },
+  "homepage": "https://github.com/peterphoenix/deep-reasoning",
+  "repository": "https://github.com/peterphoenix/deep-reasoning",
+  "license": "MIT",
+  "keywords": ["reasoning", "quality", "inference-time-compute", "code-review", "devops", "project-memory"]
+}

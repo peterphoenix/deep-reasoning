@@ -1,0 +1,25 @@
+{
+  "name": "deep-reasoning",
+  "owner": {
+    "name": "Peter Phoenix",
+    "email": "peterphoenix00@gmail.com"
+  },
+  "description": "Skills that make smaller coding-agent models reason like a frontier model: structured multi-pass workflow (interrogate, decompose, competing candidates, adversarial self-review, empirical verification, insight pass) plus persistent codebase memory.",
+  "plugins": [
+    {
+      "name": "deep-reasoning",
+      "displayName": "Deep Reasoning",
+      "source": "./",
+      "description": "Two compounding skills: deep-reasoning (7-phase quality-over-speed workflow with domain playbooks for coding, DevOps, Kubernetes, docs) and codebase-map (generates and maintains verified project memory files).",
+      "author": {
+        "name": "Peter Phoenix",
+        "email": "peterphoenix00@gmail.com"
+      },
+      "homepage": "https://github.com/peterphoenix/deep-reasoning",
+      "repository": "https://github.com/peterphoenix/deep-reasoning",
+      "license": "MIT",
+      "keywords": ["reasoning", "quality", "inference-time-compute", "code-review", "devops", "project-memory"],
+      "category": "productivity"
+    }
+  ]
+}
